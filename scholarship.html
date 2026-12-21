@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Brian Hess Scholarship Fund of Putnam County, Inc. application information, eligibility, selection criteria, and online form.">
+    <meta name="description" content="Brian Hess Scholarship Fund of Putnam County, Inc. application status, eligibility, and selection criteria.">
     <meta name="keywords" content="Brian Hess Scholarship Fund, Putnam County scholarship, Putnam County high school seniors">
     <meta name="author" content="Brian Hess Scholarship Fund of Putnam County, Inc.">
 
@@ -63,7 +63,7 @@
                     <h1>Investing in Tomorrow. Building a Stronger Community.</h1>
                     <p>The Brian Hess Scholarship Fund of Putnam County, Inc. recognizes graduating seniors who demonstrate strong character, leadership, integrity, resilience, and a commitment to community.</p>
                     <div class="hero-actions">
-                        <a href="#apply" class="btn btn-primary">Apply for Next Cycle</a>
+                        <a href="#apply" class="btn btn-primary">Check Application Status</a>
                         <a href="assets/documents/scholarship/Hess_Scholarship.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Download Overview</a>
                     </div>
                 </div>
@@ -89,7 +89,7 @@
                     <article class="summary-card">
                         <i class="fas fa-calendar-check"></i>
                         <h2>Next Cycle</h2>
-                        <p>The 2026 deadline was June 1, 2026. This page is being prepared for next year's application cycle.</p>
+                        <p>Check the application status below for the 2027 cycle.</p>
                     </article>
                 </div>
             </div>
@@ -134,9 +134,9 @@
         <section id="apply" class="application-section">
             <div class="container application-layout">
                 <div class="application-copy">
-                    <p class="eyebrow">Next Year Application</p>
-                    <h2 class="section-title left">Scholarship Interest Form</h2>
-                    <p class="lead">This local application mirrors the scholarship form and sends submissions directly to the scholarship contact address.</p>
+                    <p class="eyebrow">2027 Scholarship</p>
+                    <h2 class="section-title left">Scholarship Applications</h2>
+                    <p id="scholarship-application-status" class="lead" role="status">Applications are currently closed. Please check back for the 2027 application opening date.</p>
                     <div class="document-links">
                         <a href="assets/documents/scholarship/Hess_Scholarship.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i><span>Scholarship Overview PDF</span></a>
                         <a href="assets/documents/scholarship/Hess Scholarship Fund Press Release.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i><span>Press Release PDF</span></a>
@@ -149,6 +149,7 @@
                     </div>
                 </div>
 
+                <template id="scholarship-form-template">
                 <form id="scholarship-form" class="application-form" data-api-form="scholarship" enctype="multipart/form-data">
                     <div class="form-status" aria-live="polite"></div>
                     <div class="form-section-title">Student Information</div>
@@ -226,11 +227,11 @@
 
                     <div class="form-section-title">School Details</div>
                     <div class="form-row">
-                        <label for="college">Name of University or College You Plan to Attend *</label>
+                        <label for="college">College, University, Trade School, or Other Accredited Program You Plan to Attend *</label>
                         <input type="text" id="college" name="college" required>
                     </div>
                     <div class="form-row">
-                        <label for="major">Intended Major *</label>
+                        <label for="major">Intended Major or Program of Study *</label>
                         <input type="text" id="major" name="major" required>
                     </div>
                     <fieldset class="choice-group">
@@ -269,6 +270,7 @@
                     </label>
                     <button type="submit" class="btn btn-primary">Submit Application</button>
                 </form>
+                </template>
             </div>
         </section>
     </main>
