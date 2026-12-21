@@ -263,8 +263,22 @@ app.post('/api/forms/contact', simpleRateLimit, async (req, res) => {
     });
 });
 
+const scholarshipApplicationsOpen = process.env.SCHOLARSHIP_APPLICATIONS_OPEN === 'true';
+
+app.get('/api/forms/scholarship/status', (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.json({ open: scholarshipApplicationsOpen });
+});
+
+function requireOpenScholarshipApplications(req, res, next) {
+    if (!scholarshipApplicationsOpen) {
+        return res.status(403).json({ error: 'Scholarship applications are currently closed.' });
+    }
+    next();
+}
+
 // Scholarship application submission with email
-app.post('/api/forms/scholarship', simpleRateLimit, upload.single('essay_file'), async (req, res) => {
+app.post('/api/forms/scholarship', requireOpenScholarshipApplications, simpleRateLimit, upload.single('essay_file'), async (req, res) => {
     const {
         first_name,
         last_name,

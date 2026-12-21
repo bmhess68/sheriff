@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     const hamburger = document.getElementById("hamburger");
     const navMenu = document.getElementById("nav-menu");
     const navbar = document.getElementById("navbar");
@@ -130,6 +130,20 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
     });
+
+    const scholarshipTemplate = document.getElementById("scholarship-form-template");
+    if (scholarshipTemplate) {
+        try {
+            const response = await fetch("/api/forms/scholarship/status", { cache: "no-store" });
+            if (response.ok && (await response.json()).open === true) {
+                scholarshipTemplate.replaceWith(scholarshipTemplate.content.cloneNode(true));
+                const status = document.getElementById("scholarship-application-status");
+                if (status) status.textContent = "Applications are open. Complete the form below to apply.";
+            }
+        } catch {
+            // Leave the form unavailable when the application status cannot be confirmed.
+        }
+    }
 
     document.querySelectorAll(".signature-pad").forEach((canvas) => {
         const context = canvas.getContext("2d");
