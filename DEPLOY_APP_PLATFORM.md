@@ -78,7 +78,7 @@
 Add these environment variables in the App Platform dashboard:
 
 ```
-SENDGRID_API_KEY = SG.LFWf5vwSQMSJcbUFX9qQ-w.EAwXXJjuZtKqofqKIXRawyJcbUFX9qQ-w.EAwXXJjuZtKqofqKIXRawyJcSqj4Fn81Prg3vXn-AdM
+SENDGRID_API_KEY = <your SendGrid API key from the secret environment settings>
 CAMPAIGN_EMAIL = info@hessforsheriff.com  
 FROM_EMAIL = noreply@hessforsheriff.com
 NODE_ENV = production
@@ -185,14 +185,13 @@ Before going live:
 ## 💾 **Data Backup**
 
 ### **Automatic Backups:**
-- Form submissions saved to persistent storage
-- Data survives app restarts
-- Stored in `/app/data/campaign_data.json`
+- The app currently saves form submissions and uploads to its local filesystem, which DigitalOcean App Platform does not persist across deployments or container replacement.
+- Before any deployment, securely preserve all required records and attachments and verify that the backup is complete.
+- Migrate sensitive records and uploads to authorized private durable storage before reopening intake.
 
 ### **Manual Backup:**
-- Visit `/api/forms/recent` to download submission data
-- Use admin dashboard to view all data
-- Export functionality can be added if needed
+- Sign in to the admin dashboard to export records and download each associated attachment.
+- Keep exports and attachments in authorized private storage; verify completeness before redeploying.
 
 ## 🆘 **Support & Troubleshooting**
 

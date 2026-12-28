@@ -36,7 +36,15 @@ const upload = multer({
 app.use(cors());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(express.static('.'));
+// Only explicitly public pages and the reviewed public asset directory are served.
+app.use('/assets', express.static(path.join(__dirname, 'assets'), {
+    dotfiles: 'deny',
+    index: false,
+    redirect: false
+}));
+app.get(['/', '/index.html'], (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/scholarship.html', (req, res) => res.sendFile(path.join(__dirname, 'scholarship.html')));
+app.get('/favicon.ico', (req, res) => res.sendFile(path.join(__dirname, 'favicon.ico')));
 
 // Storage
 let submissions = [];
@@ -96,6 +104,8 @@ function verifyAdminToken(token) {
 }
 
 function requireAdmin(req, res, next) {
+    res.set('Cache-Control', 'no-store');
+    res.set('Referrer-Policy', 'no-referrer');
     const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '') || cleanText(req.query.token);
     if (!verifyAdminToken(token)) {
         return res.status(401).json({ error: 'Admin login required.' });
@@ -104,8 +114,9 @@ function requireAdmin(req, res, next) {
 }
 
 function safeSubmission(submission) {
+    const { essay_file_path, signature_file_path, ...publicFields } = submission;
     return {
-        ...submission,
+        ...publicFields,
         ip: submission.ip ? 'stored' : ''
     };
 }
@@ -420,14 +431,16 @@ app.get('/api/analytics/stats', (req, res) => {
 });
 
 // Get recent submissions
-app.get('/api/forms/recent', (req, res) => {
-    const recent = submissions
+app.get('/api/forms/recent', requireAdmin, (req, res) => {
+    const recent = [...submissions]
         .sort((a, b) => new Date(b.submitted_at) - new Date(a.submitted_at))
-        .slice(0, 20);
+        .slice(0, 20)
+        .map(safeSubmission);
     res.json(recent);
 });
 
-app.post('/api/admin/login', (req, res) => {
+app.post('/api/admin/login', simpleRateLimit, (req, res) => {
+    res.set('Cache-Control', 'no-store');
     const adminPassword = getAdminPassword();
     const submittedPassword = cleanText(req.body.password);
 
@@ -516,7 +529,9 @@ app.get('/api/admin/submissions/:id/attachments/:kind', requireAdmin, (req, res)
 });
 
 // Admin dashboard
-app.get('/admin', (req, res) => {
+app.get(['/admin', '/admin.html'], (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.set('Referrer-Policy', 'no-referrer');
     res.sendFile(path.join(__dirname, 'admin.html'));
 });
 
@@ -525,7 +540,7 @@ app.get('/api/health', (req, res) => {
     res.json({ 
         status: 'healthy', 
         timestamp: new Date().toISOString(),
-        email: emailService.getStatus(),
+        email: { configured: emailService.isReady() },
         admin_configured: Boolean(getAdminPassword()),
         submissions: submissions.length,
         analytics: analytics
